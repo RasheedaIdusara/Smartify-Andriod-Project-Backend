@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin SignIn - Smartify</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind config for blue gradient colors and extend
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaryblue: {
+                            DEFAULT: '#1d4ed8',
+                            dark: '#1e40af',
+                            soft: '#e0e7ff'
+                        },
+                    },
+                    backgroundImage: {
+                        'blue-gradient': 'linear-gradient(90deg, #3b82f6 0%, #2563eb 100%)',
+                        'blue-gradient-dark': 'linear-gradient(90deg, #1e40af 0%, #1d4ed8 100%)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/notification.css">
+    <style>
+        /* Smooth open/close sidebar */
+        .sidebar-closed {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .sidebar-open {
+            transform: translateX(0);
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: rgba(29, 78, 216, 0.5);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-96">
+
+        <h2 class="text-2xl font-bold mb-6 text-center">🔐 Admin Login</h2>
+
+        <input id="email" type="email" placeholder="Email"
+               class="w-full mb-3 p-2 border rounded"/>
+
+        <input id="password" type="password" placeholder="Password"
+               class="w-full mb-4 p-2 border rounded"/>
+
+        <button onclick="login()"
+                class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+            Login
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
